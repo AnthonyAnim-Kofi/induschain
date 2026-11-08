@@ -38,6 +38,7 @@ function SignIn() {
       const t = setTimeout(() => nav({ to: "/workspaces" }), 1600);
       return () => clearTimeout(t);
     }
+    return undefined;
   }, [stage, nav]);
 
   const submit = (e: FormEvent) => {
