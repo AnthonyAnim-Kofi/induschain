@@ -42,7 +42,7 @@ export const Button = forwardRef<HTMLButtonElement, BtnProps>(function Button({ 
   );
 });
 
-export function Field({ label, required, hint, error, children }: { label: string; required?: boolean; hint?: string; error?: string; children: ReactNode }) {
+export function Field({ label, required, hint, error, children }: { label: string; required?: boolean; hint?: string | undefined; error?: string | undefined; children: ReactNode }) {
   return (
     <label className="block space-y-1.5">
       <span className="label-mono">
