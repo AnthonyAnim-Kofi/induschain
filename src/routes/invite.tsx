@@ -124,7 +124,7 @@ function Invite() {
               <Checkbox checked={notif.security} onChange={(v) => setNotif({ ...notif, security: v })}>Security alerts</Checkbox>
               <Checkbox checked={notif.tips} onChange={(v) => setNotif({ ...notif, tips: v })}>Tips and best practices</Checkbox>
             </div>
-            <div className="grid grid-cols-2 gap-3"><Button variant="outline" onClick={() => setStep(2)}>Back</Button><Button onClick={() => nav({ to: "/workspaces" })}>Enter workspace</Button></div>
+            <div className="grid grid-cols-2 gap-3"><Button variant="outline" onClick={() => setStep(2)}>Back</Button><Button onClick={() => nav({ to: "/app" })}>Enter workspace</Button></div>
           </div>
         )}
       </div>

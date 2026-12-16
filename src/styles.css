@@ -105,3 +105,34 @@
     linear-gradient(90deg, color-mix(in oklab, var(--primary) 6%, transparent) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+
+/* ── Inclusion modes (IN-03, IN-05, IN-11) ───────────────────────── */
+html[data-contrast="high"] {
+  --background: oklch(0.08 0 0);
+  --surface: oklch(0.12 0 0);
+  --card: oklch(0.11 0 0);
+  --popover: oklch(0.13 0 0);
+  --foreground: oklch(1 0 0);
+  --card-foreground: oklch(1 0 0);
+  --popover-foreground: oklch(1 0 0);
+  --muted-foreground: oklch(0.88 0 0);
+  --primary: oklch(0.9 0.16 200);
+  --border: oklch(0.7 0 0);
+  --input: oklch(0.8 0 0);
+  --success: oklch(0.85 0.2 150);
+  --warning: oklch(0.88 0.17 85);
+  --destructive: oklch(0.72 0.22 25);
+  --violet: oklch(0.8 0.15 300);
+}
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+html[data-saver="on"] img:not([data-essential]) { display: none; }
+:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+.tabular-nums { font-variant-numeric: tabular-nums; }

@@ -10,13 +10,32 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as InviteRouteImport } from './routes/invite'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as WorkspacesRouteImport } from './routes/workspaces'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppAccountingRouteImport } from './routes/app.accounting'
+import { Route as AppAgentsRouteImport } from './routes/app.agents'
+import { Route as AppApprovalsRouteImport } from './routes/app.approvals'
+import { Route as AppAuditRouteImport } from './routes/app.audit'
+import { Route as AppComplianceRouteImport } from './routes/app.compliance'
+import { Route as AppDocumentsRouteImport } from './routes/app.documents'
+import { Route as AppInventoryRouteImport } from './routes/app.inventory'
+import { Route as AppModulesRouteImport } from './routes/app.modules'
+import { Route as AppPayrollRouteImport } from './routes/app.payroll'
+import { Route as AppPosRouteImport } from './routes/app.pos'
+import { Route as AppTreasuryRouteImport } from './routes/app.treasury'
+import { Route as AppMModuleIdRouteImport } from './routes/app.m.$moduleId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InviteRoute = InviteRouteImport.update({
@@ -34,36 +53,197 @@ const WorkspacesRoute = WorkspacesRouteImport.update({
   path: '/workspaces',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAccountingRoute = AppAccountingRouteImport.update({
+  id: '/accounting',
+  path: '/accounting',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAgentsRoute = AppAgentsRouteImport.update({
+  id: '/agents',
+  path: '/agents',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppApprovalsRoute = AppApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAuditRoute = AppAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppComplianceRoute = AppComplianceRouteImport.update({
+  id: '/compliance',
+  path: '/compliance',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDocumentsRoute = AppDocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppInventoryRoute = AppInventoryRouteImport.update({
+  id: '/inventory',
+  path: '/inventory',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppModulesRoute = AppModulesRouteImport.update({
+  id: '/modules',
+  path: '/modules',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPayrollRoute = AppPayrollRouteImport.update({
+  id: '/payroll',
+  path: '/payroll',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPosRoute = AppPosRouteImport.update({
+  id: '/pos',
+  path: '/pos',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTreasuryRoute = AppTreasuryRouteImport.update({
+  id: '/treasury',
+  path: '/treasury',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMModuleIdRoute = AppMModuleIdRouteImport.update({
+  id: '/m/$moduleId',
+  path: '/m/$moduleId',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
   '/invite': typeof InviteRoute
   '/register': typeof RegisterRoute
   '/workspaces': typeof WorkspacesRoute
+  '/app/accounting': typeof AppAccountingRoute
+  '/app/agents': typeof AppAgentsRoute
+  '/app/approvals': typeof AppApprovalsRoute
+  '/app/audit': typeof AppAuditRoute
+  '/app/compliance': typeof AppComplianceRoute
+  '/app/documents': typeof AppDocumentsRoute
+  '/app/inventory': typeof AppInventoryRoute
+  '/app/modules': typeof AppModulesRoute
+  '/app/payroll': typeof AppPayrollRoute
+  '/app/pos': typeof AppPosRoute
+  '/app/treasury': typeof AppTreasuryRoute
+  '/app/': typeof AppIndexRoute
+  '/app/m/$moduleId': typeof AppMModuleIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/invite': typeof InviteRoute
   '/register': typeof RegisterRoute
   '/workspaces': typeof WorkspacesRoute
+  '/app/accounting': typeof AppAccountingRoute
+  '/app/agents': typeof AppAgentsRoute
+  '/app/approvals': typeof AppApprovalsRoute
+  '/app/audit': typeof AppAuditRoute
+  '/app/compliance': typeof AppComplianceRoute
+  '/app/documents': typeof AppDocumentsRoute
+  '/app/inventory': typeof AppInventoryRoute
+  '/app/modules': typeof AppModulesRoute
+  '/app/payroll': typeof AppPayrollRoute
+  '/app/pos': typeof AppPosRoute
+  '/app/treasury': typeof AppTreasuryRoute
+  '/app': typeof AppIndexRoute
+  '/app/m/$moduleId': typeof AppMModuleIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
   '/invite': typeof InviteRoute
   '/register': typeof RegisterRoute
   '/workspaces': typeof WorkspacesRoute
+  '/app/accounting': typeof AppAccountingRoute
+  '/app/agents': typeof AppAgentsRoute
+  '/app/approvals': typeof AppApprovalsRoute
+  '/app/audit': typeof AppAuditRoute
+  '/app/compliance': typeof AppComplianceRoute
+  '/app/documents': typeof AppDocumentsRoute
+  '/app/inventory': typeof AppInventoryRoute
+  '/app/modules': typeof AppModulesRoute
+  '/app/payroll': typeof AppPayrollRoute
+  '/app/pos': typeof AppPosRoute
+  '/app/treasury': typeof AppTreasuryRoute
+  '/app/': typeof AppIndexRoute
+  '/app/m/$moduleId': typeof AppMModuleIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/invite' | '/register' | '/workspaces'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/invite'
+    | '/register'
+    | '/workspaces'
+    | '/app/accounting'
+    | '/app/agents'
+    | '/app/approvals'
+    | '/app/audit'
+    | '/app/compliance'
+    | '/app/documents'
+    | '/app/inventory'
+    | '/app/modules'
+    | '/app/payroll'
+    | '/app/pos'
+    | '/app/treasury'
+    | '/app/'
+    | '/app/m/$moduleId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/invite' | '/register' | '/workspaces'
-  id: '__root__' | '/' | '/invite' | '/register' | '/workspaces'
+  to:
+    | '/'
+    | '/invite'
+    | '/register'
+    | '/workspaces'
+    | '/app/accounting'
+    | '/app/agents'
+    | '/app/approvals'
+    | '/app/audit'
+    | '/app/compliance'
+    | '/app/documents'
+    | '/app/inventory'
+    | '/app/modules'
+    | '/app/payroll'
+    | '/app/pos'
+    | '/app/treasury'
+    | '/app'
+    | '/app/m/$moduleId'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/invite'
+    | '/register'
+    | '/workspaces'
+    | '/app/accounting'
+    | '/app/agents'
+    | '/app/approvals'
+    | '/app/audit'
+    | '/app/compliance'
+    | '/app/documents'
+    | '/app/inventory'
+    | '/app/modules'
+    | '/app/payroll'
+    | '/app/pos'
+    | '/app/treasury'
+    | '/app/'
+    | '/app/m/$moduleId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
   InviteRoute: typeof InviteRoute
   RegisterRoute: typeof RegisterRoute
   WorkspacesRoute: typeof WorkspacesRoute
@@ -76,6 +256,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/invite': {
@@ -99,11 +286,137 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspacesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/accounting': {
+      id: '/app/accounting'
+      path: '/accounting'
+      fullPath: '/app/accounting'
+      preLoaderRoute: typeof AppAccountingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/agents': {
+      id: '/app/agents'
+      path: '/agents'
+      fullPath: '/app/agents'
+      preLoaderRoute: typeof AppAgentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/approvals': {
+      id: '/app/approvals'
+      path: '/approvals'
+      fullPath: '/app/approvals'
+      preLoaderRoute: typeof AppApprovalsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/audit': {
+      id: '/app/audit'
+      path: '/audit'
+      fullPath: '/app/audit'
+      preLoaderRoute: typeof AppAuditRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/compliance': {
+      id: '/app/compliance'
+      path: '/compliance'
+      fullPath: '/app/compliance'
+      preLoaderRoute: typeof AppComplianceRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/documents': {
+      id: '/app/documents'
+      path: '/documents'
+      fullPath: '/app/documents'
+      preLoaderRoute: typeof AppDocumentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/inventory': {
+      id: '/app/inventory'
+      path: '/inventory'
+      fullPath: '/app/inventory'
+      preLoaderRoute: typeof AppInventoryRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/modules': {
+      id: '/app/modules'
+      path: '/modules'
+      fullPath: '/app/modules'
+      preLoaderRoute: typeof AppModulesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/payroll': {
+      id: '/app/payroll'
+      path: '/payroll'
+      fullPath: '/app/payroll'
+      preLoaderRoute: typeof AppPayrollRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/pos': {
+      id: '/app/pos'
+      path: '/pos'
+      fullPath: '/app/pos'
+      preLoaderRoute: typeof AppPosRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/treasury': {
+      id: '/app/treasury'
+      path: '/treasury'
+      fullPath: '/app/treasury'
+      preLoaderRoute: typeof AppTreasuryRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/m/$moduleId': {
+      id: '/app/m/$moduleId'
+      path: '/m/$moduleId'
+      fullPath: '/app/m/$moduleId'
+      preLoaderRoute: typeof AppMModuleIdRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppAccountingRoute: typeof AppAccountingRoute
+  AppAgentsRoute: typeof AppAgentsRoute
+  AppApprovalsRoute: typeof AppApprovalsRoute
+  AppAuditRoute: typeof AppAuditRoute
+  AppComplianceRoute: typeof AppComplianceRoute
+  AppDocumentsRoute: typeof AppDocumentsRoute
+  AppInventoryRoute: typeof AppInventoryRoute
+  AppModulesRoute: typeof AppModulesRoute
+  AppPayrollRoute: typeof AppPayrollRoute
+  AppPosRoute: typeof AppPosRoute
+  AppTreasuryRoute: typeof AppTreasuryRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppMModuleIdRoute: typeof AppMModuleIdRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAccountingRoute: AppAccountingRoute,
+  AppAgentsRoute: AppAgentsRoute,
+  AppApprovalsRoute: AppApprovalsRoute,
+  AppAuditRoute: AppAuditRoute,
+  AppComplianceRoute: AppComplianceRoute,
+  AppDocumentsRoute: AppDocumentsRoute,
+  AppInventoryRoute: AppInventoryRoute,
+  AppModulesRoute: AppModulesRoute,
+  AppPayrollRoute: AppPayrollRoute,
+  AppPosRoute: AppPosRoute,
+  AppTreasuryRoute: AppTreasuryRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppMModuleIdRoute: AppMModuleIdRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
   InviteRoute: InviteRoute,
   RegisterRoute: RegisterRoute,
   WorkspacesRoute: WorkspacesRoute,

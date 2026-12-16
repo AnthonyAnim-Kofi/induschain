@@ -47,7 +47,7 @@ function Workspaces() {
 
   const enter = (id: string) => {
     setEntering(id);
-    setTimeout(() => nav({ to: "/" }), 1400);
+    setTimeout(() => nav({ to: "/app" }), 1400);
   };
 
   const top = (

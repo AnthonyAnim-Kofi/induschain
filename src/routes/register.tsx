@@ -1,9 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { BookOpen, Briefcase, Building, Check, CheckCircle2, FolderKanban, Package, ShoppingCart, Tag, Users, UsersRound, Wallet } from "lucide-react";
+import { Briefcase, Building, Check, CheckCircle2, Users } from "lucide-react";
 import { useState } from "react";
 import { AuthShell, Button, Checkbox, Field, HeroTagline, Input, Logo, PasswordInput, PasswordRules, Select, Stepper } from "@/components/erp/ui";
 import { CheckInbox } from "@/components/erp/CheckInbox";
 import { cn } from "@/lib/utils";
+import { MODULES as REGISTRY } from "@/lib/nexus/modules";
 
 export const Route = createFileRoute("/register")({
   head: () => ({
@@ -26,16 +27,8 @@ const PLANS = [
   { id: "scale", name: "Scale", desc: "For growing businesses", price: 79, feats: ["Up to 10 entities", "Advanced modules", "Priority support"], tone: "text-warning" },
   { id: "apex", name: "Apex", desc: "For large businesses", price: 199, feats: ["Unlimited entities", "All modules", "Dedicated support"], tone: "text-violet" },
 ];
-const MODULES = [
-  { id: "acc", name: "Accounting", core: true, I: BookOpen },
-  { id: "sales", name: "Sales", core: true, I: Tag },
-  { id: "inv", name: "Inventory", I: Package },
-  { id: "pur", name: "Purchases", I: ShoppingCart },
-  { id: "hr", name: "HR", I: Users },
-  { id: "pay", name: "Payroll", I: Wallet },
-  { id: "proj", name: "Projects", I: FolderKanban },
-  { id: "crm", name: "CRM", I: UsersRound },
-];
+// Wave 1 units from the module registry (AC, CR and BI are core and always on).
+const MODULES = REGISTRY.filter((m) => m.wave === 1).map((m) => ({ id: m.id, name: m.short, core: !!m.core, I: m.icon }));
 
 function Register() {
   const nav = useNavigate();
@@ -46,7 +39,7 @@ function Register() {
   const [co, setCo] = useState({ name: "", industry: "Retail & E-commerce", size: "11 - 50 employees", country: "Ghana", website: "" });
   const [ent, setEnt] = useState({ name: "", type: "Head Office", reg: "", address: "" });
   const [plan, setPlan] = useState("launch");
-  const [mods, setMods] = useState<string[]>(["acc", "sales"]);
+  const [mods, setMods] = useState<string[]>(["AC", "CR", "BI", "PS", "IN"]);
 
   const pwOk = acc.pw.length >= 8 && /[a-z]/.test(acc.pw) && /[A-Z]/.test(acc.pw) && /\d/.test(acc.pw);
   const accOk = acc.name && /^\S+@\S+\.\S+$/.test(acc.email) && pwOk && acc.pw === acc.pw2 && acc.agree;
@@ -184,8 +177,8 @@ function Register() {
             <CheckCircle2 className="mx-auto h-20 w-20 text-primary" strokeWidth={1.2} />
             <h1 className="text-3xl font-bold">Company created successfully!</h1>
             <p className="text-muted-foreground">Welcome to {co.name || "your company"}.<br />Your workspace is ready.</p>
-            <Button className="w-full" onClick={() => nav({ to: "/workspaces" })}><Briefcase className="h-4 w-4" />Enter workspace</Button>
-            <Button variant="outline" className="w-full" onClick={() => nav({ to: "/workspaces" })}>Go to dashboard</Button>
+            <Button className="w-full" onClick={() => nav({ to: "/app" })}><Briefcase className="h-4 w-4" />Enter workspace</Button>
+            <Button variant="outline" className="w-full" onClick={() => nav({ to: "/app" })}>Go to dashboard</Button>
           </div>
         )}
       </div>
